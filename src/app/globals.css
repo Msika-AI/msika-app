@@ -1,8 +1,11 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eaf7ff;
+  --foreground: #12304a;
+  --primary: #087fc1;
+  --secondary: #40b9e8;
 }
 
 @theme inline {
@@ -12,15 +15,82 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(71, 190, 239, 0.35), transparent 40%),
+    radial-gradient(ellipse at 90% 25%, rgba(106, 214, 244, 0.35), transparent 35%),
+    radial-gradient(ellipse at 50% 100%, rgba(34, 145, 213, 0.25), transparent 45%),
+    linear-gradient(135deg, #e8f8ff, #cceeff, #f4fbff);
+  background-attachment: fixed;
+}
+
+/* Glass effect for dashboard panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 32px rgba(26, 112, 157, 0.10);
+  border-radius: 20px;
+}
+
+/* Premium glass cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(26, 112, 157, 0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(26, 112, 157, 0.16);
+}
+
+/* Modern input fields */
+.glass-input {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(67, 158, 199, 0.25);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: #168dcc;
+  box-shadow: 0 0 0 3px rgba(22, 141, 204, 0.13);
+}
+
+/* Premium blue buttons */
+.glass-button {
+  background: linear-gradient(135deg, #087fc1, #35b8e9);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(8, 127, 193, 0.22);
+  transition: all 0.25s ease;
+}
+
+.glass-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(8, 127, 193, 0.32);
+}
+
+::selection {
+  background: #8bdcff;
+  color: #12304a;
 }

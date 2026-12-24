@@ -11,6 +11,9 @@ const products = [
   { name: "Samsung Smartphone", price: "K350,000", city: "Blantyre", seller: "Demo Mobile Shop" },
   { name: "Office Chair", price: "K85,000", city: "Mzuzu", seller: "Demo Furniture" },
   { name: "School Shoes", price: "K35,000", city: "Zomba", seller: "Demo Shoe Store" },
+  { name: "Laptop", price: "K420,000", city: "Blantyre", seller: "Tech World" },
+{ name: "Laptop", price: "K470,000", city: "Mzuzu", seller: "Smart Solutions" },
+{ name: "Samsung Smartphone", price: "K330,000", city: "Lilongwe", seller: "Mobile Centre" },
 ];
 
 export default function Home() {
@@ -92,30 +95,49 @@ const [chatMessages, setChatMessages] = useState<
   if (!question) return;
 
   const query = question.toLowerCase();
+const matchedProducts = products.filter((product) => {
+ const productAliases: Record<string, string[]> = {
+  "laptop": ["computer", "notebook"],
+  "samsung smartphone": ["phone", "mobile", "cellphone"],
+  "office chair": ["chair", "seat"],
+  "school shoes": ["shoes", "footwear"],
+};
 
-  const matchedProducts = products.filter((product) => {
-    const matchesProduct = query.includes(
-      product.name.toLowerCase()
-    );
+const searchWords = [
+  ...product.name.toLowerCase().split(" "),
+  ...(productAliases[product.name.toLowerCase()] || []),
+];
 
-    const matchesCity = query.includes(
-      product.city.toLowerCase()
-    );
+const matchesProduct = searchWords.some((word) =>
+  query.includes(word)
+);
+  const matchesCity = query.includes(product.city.toLowerCase());
 
-    return matchesProduct && (matchesCity || true);
-  });
+  const cityMentioned = ["Lilongwe", "Blantyre", "Mzuzu", "Zomba"].some(
+  (city) => query.includes(city.toLowerCase())
+);
 
+return matchesProduct && (!cityMentioned || matchesCity);
+});
+ 
   let response = "";
 
-  if (matchedProducts.length > 0) {
-    response =
-      "I found these matching products in our demo catalogue:\n\n" +
-      matchedProducts
-        .map(
-          (product) =>
-            `${product.name} - ${product.price}, ${product.city}. Seller: ${product.seller}.`
-        )
-        .join("\n\n");
+ if (matchedProducts.length > 0) {
+  const sortedProducts = [...matchedProducts].sort((a, b) => {
+    const priceA = Number(a.price.replace(/[^\d]/g, ""));
+    const priceB = Number(b.price.replace(/[^\d]/g, ""));
+    return priceA - priceB;
+  });
+
+  response =
+    "Here are the available suppliers, arranged from cheapest to most expensive:\n\n" +
+    sortedProducts
+      .map(
+        (product, index) =>
+          `${index + 1}. ${product.name} - ${product.price}, ${product.city}. Seller: ${product.seller}.`
+      )
+      .join("\n\n") +
+    `\n\nBest price: ${sortedProducts[0].seller} at ${sortedProducts[0].price}.`;
   } else {
     response =
       "I could not find an exact match in our demo catalogue. " +
@@ -156,10 +178,10 @@ function handleSearch() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900">
+    <main className="min-h-screen text-slate-900">
       <header className="flex flex-wrap items-center justify-between gap-4 bg-green-800 p-6 text-white">
         <div>
-          <h1 className="text-3xl font-bold">Msika AI</h1>
+           <h1 className="text-3xl font-bold">Msika AI</h1>
           <p className="mt-1">{t.tagline}</p>
         </div>
 
@@ -350,6 +372,34 @@ function handleSearch() {
             <div className="rounded-xl bg-white p-6 shadow">
               <h2 className="text-2xl font-bold">{t.sellerWelcome}</h2>
               <p className="mt-2 text-gray-600">{t.sellerDescription}</p>
+
+              <div className="mt-6 rounded-lg border p-5">
+  <h3 className="mb-4 text-xl font-bold">Add a New Product</h3>
+
+  <input
+    type="text"
+    placeholder="Product name"
+    className="mb-3 w-full rounded-lg border p-3"
+  />
+
+  <input
+    type="number"
+    placeholder="Price in Malawi Kwacha"
+    className="mb-3 w-full rounded-lg border p-3"
+  />
+
+  <select className="mb-3 w-full rounded-lg border p-3">
+    <option value="">Select your city</option>
+    <option value="Lilongwe">Lilongwe</option>
+    <option value="Blantyre">Blantyre</option>
+    <option value="Mzuzu">Mzuzu</option>
+    <option value="Zomba">Zomba</option>
+  </select>
+
+  <button className="rounded-lg bg-green-700 px-5 py-3 font-bold text-white">
+    Add Product
+  </button>
+</div>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {[t.products, t.inquiries, t.orders, t.store].map(
