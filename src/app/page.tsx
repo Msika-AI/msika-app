@@ -23,6 +23,9 @@ export default function Home() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [registered, setRegistered] = useState(false);
+  const [authMode, setAuthMode] = useState<"register" | "login">("register");
+const [password, setPassword] = useState("");
+const [loginPassword, setLoginPassword] = useState("");
 
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
@@ -176,10 +179,15 @@ function handleSearch() {
     event.preventDefault();
     setRegistered(true);
   }
+  function handleLogin(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  alert("Login will be activated when we connect the authentication system.");
+}
 
   return (
-    <main className="min-h-screen text-slate-900">
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-green-800 p-6 text-white">
+   <main className="min-h-screen text-slate-900 relative overflow-hidden">
+   <header className="brand-header flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
            <h1 className="text-3xl font-bold">Msika AI</h1>
           <p className="mt-1">{t.tagline}</p>
@@ -199,19 +207,92 @@ function handleSearch() {
       </header>
 
       {!registered ? (
-        <section className="mx-auto max-w-lg px-6 py-16">
-          <div className="rounded-xl bg-white p-8 shadow">
-            <h2 className="text-3xl font-bold">{t.welcome}</h2>
-            <p className="mb-6 mt-3 text-gray-600">{t.description}</p>
+        <section className="mx-auto max-w-6x1 px-6 py-16">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2"></div>
+          <div className="space-y-6 text-center lg:text-left">
+  <div className="inline-flex items-center gap-3 rounded-full border border-white/60 bg-white/30 px-5 py-2 text-sm font-semibold text-blue-800 backdrop-blur-xl">
+  <img
+  src="https://flagcdn.com/w80/mw.png"
+  alt="Flag of Malawi"
+  className="h-6 w-9 rounded-sm object-cover"
+/>
+  MALAWI'S SMART MARKETPLACE
+</div>
 
-            <form onSubmit={handleRegistration} className="space-y-4">
-              <input
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder={t.name}
-                className="w-full rounded-lg border p-4"
-              />
+  <h1 className="text-5xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-6xl">
+    Shop Smarter.
+    <span className="block text-blue-700">Trade Better.</span>
+  </h1>
+
+  <p className="max-w-xl text-lg leading-relaxed text-slate-700">
+    Discover products, compare prices across Malawi, and connect with trusted sellers — all with the power of AI.
+  </p>
+
+  <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-3">
+    <div className="glass-panel p-4">
+      <p className="text-2xl font-extrabold text-blue-800">4</p>
+      <p className="text-sm text-slate-700">Major Cities</p>
+    </div>
+
+    <div className="glass-panel p-4">
+      <p className="text-2xl font-extrabold text-blue-800">AI</p>
+      <p className="text-sm text-slate-700">Smart Shopping</p>
+    </div>
+
+    <div className="glass-panel p-4">
+      <p className="text-2xl font-extrabold text-blue-800">24/7</p>
+      <p className="text-sm text-slate-700">Marketplace</p>
+    </div>
+  </div>
+</div>
+          <div className="glass-card relative overflow-hidden p-8">
+            <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">
+              <div className="mb-6 grid grid-cols-2 gap-3 rounded-xl bg-white/40 p-2">
+  <button
+    type="button"
+    onClick={() => setAuthMode("register")}
+    className={`rounded-lg p-3 font-bold transition ${
+      authMode === "register"
+        ? "bg-blue-700 text-white shadow-lg"
+        : "text-slate-700 hover:bg-white/60"
+    }`}
+  >
+    Create Account
+  </button>
+
+  <button
+    type="button"
+    onClick={() => setAuthMode("login")}
+    className={`rounded-lg p-3 font-bold transition ${
+      authMode === "login"
+        ? "bg-blue-700 text-white shadow-lg"
+        : "text-slate-700 hover:bg-white/60"
+    }`}
+  >
+    Login
+  </button>
+</div>
+  {authMode === "register" ? "Create Your Account" : "Welcome Back"}
+</h2>
+           <p className="mb-8 mt-3 text-slate-600 leading-relaxed text-base">
+  {authMode === "register"
+    ? "Join Msika AI and discover smarter shopping across Malawi."
+    : "Welcome back! Log in to continue shopping and trading."}
+</p>
+
+           <form
+  onSubmit={authMode === "register" ? handleRegistration : handleLogin}
+  className="space-y-5"
+>
+             {authMode === "register" && (
+  <input
+    required
+    value={name}
+    onChange={(e) => setName(e.target.value)}
+    placeholder="Full Name"
+    className="glass-input w-full p-4"
+  />
+)}
 
               <input
                 required
@@ -219,25 +300,56 @@ function handleSearch() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t.phone}
-                className="w-full rounded-lg border p-4"
+                className="glass-input w-full p-4"
               />
+              {authMode === "register" ? (
+  <input
+    required
+    type="password"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    placeholder="Create Password"
+    className="glass-input w-full p-4"
+  />
+) : (
+  <input
+    required
+    type="password"
+    value={loginPassword}
+    onChange={(e) => setLoginPassword(e.target.value)}
+    placeholder="Enter Your Password"
+    className="glass-input w-full p-4"
+  />
+)}
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-green-700 p-4 font-bold text-white hover:bg-green-800"
+               className="glass-button w-full p-4 font-bold"
               >
-                {t.register}
+                {authMode === "register" ? "Create Account" : "Login"}
               </button>
             </form>
           </div>
+          
         </section>
       ) : (
         <section className="mx-auto max-w-5xl px-6 py-12">
-          <div className="mb-8 rounded-xl bg-white p-6 shadow">
+         <div className="glass-card mb-8 p-6">
             <h2 className="text-2xl font-bold">
               {t.account}: {name}
             </h2>
             <p className="mt-1 text-gray-600">{phone}</p>
+            <button
+  onClick={() => {
+    setRegistered(false);
+    setAuthMode("login");
+    setPassword("");
+    setLoginPassword("");
+  }}
+  className="mt-4 rounded-xl bg-red-600 px-5 py-3 font-bold text-white shadow-md transition hover:bg-red-700"
+>
+  Logout
+</button>
 
             <div className="mt-6">
               <p className="mb-3 font-semibold">{t.switch}</p>
@@ -300,7 +412,7 @@ function handleSearch() {
         if (event.key === "Enter") handleAssistantMessage();
       }}
       placeholder="What would you like to buy?"
-      className="flex-1 rounded-lg border p-4"
+      className="glass-input flex-1 p-4"
     />
 
     <button
